@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang=en>
+<meta charset=UTF-8>
+<meta name=viewport content="width=device-width,initial-scale=1">
+<meta name=robots content=index,follow>
+<title>keepITminimal.</title>
+<style>
+    * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0
+    }
+
+    :root {
+        --t: #111;
+        --s: #444;
+        --m: #888;
+        --b: #f5f5f5;
+        --p: #06c;
+        --r: #e8e8e8
+    }
+
+    body {
+        background: #fff;
+        color: var(--t);
+        font: 1.0625rem/1.85 system-ui, -apple-system, "Segoe UI", sans-serif;
+        -webkit-font-smoothing: antialiased
+    }
+
+    a {
+        color: var(--p);
+        text-decoration: none
+    }
+
+    .w {
+        max-width: 720px;
+        margin: 0 auto;
+        padding: 0 1.5rem
+    }
+
+    @media(min-width:640px) {
+        .w {
+            padding: 0 2rem
+        }
+    }
+
+    header {
+        padding: 1.5rem 0;
+        border-bottom: 1px solid var(--r)
+    }
+
+    .logo {
+        font-size: 1.1rem;
+        font-weight: 700;
+        color: #222;
+        letter-spacing: -.02em
+    }
+
+    .al {
+        position: absolute;
+        opacity: 0;
+        width: 1px;
+        height: 1px
+    }
+
+    .prog {
+        position: fixed;
+        top: 0;
+        left: 0;
+        height: 2px;
+        background: var(--p);
+        width: 0;
+        z-index: 9
+    }
+
+    .bl {
+        display: inline-flex;
+        align-items: center;
+        gap: .35rem;
+        color: var(--m);
+        font-size: .875rem;
+        margin: 2.5rem 0 2rem;
+        transition: color .2s
+    }
+
+    .bl:hover {
+        color: var(--p)
+    }
+
+    article {
+        padding-bottom: 4rem
+    }
+
+    .title {
+        font-size: clamp(1.6rem, 4vw, 2.4rem);
+        font-weight: 700;
+        line-height: 1.2;
+        letter-spacing: -.03em;
+        color: var(--t);
+        margin-bottom: .75rem
+    }
+
+    .meta {
+        font-size: .8rem;
+        color: var(--m);
+        letter-spacing: .06em;
+        text-transform: uppercase;
+        padding-bottom: 2rem;
+        border-bottom: 1px solid var(--r);
+        margin-bottom: 2.5rem
+    }
+
+    .body h1 {
+        font-size: 1.5rem;
+        font-weight: 700;
+        margin: 2.5rem 0 .75rem;
+        letter-spacing: -.02em
+    }
+
+    .body h2 {
+        font-size: 1.25rem;
+        font-weight: 600;
+        margin: 2rem 0 .6rem;
+        letter-spacing: -.01em
+    }
+
+    .body h3 {
+        font-size: 1.05rem;
+        font-weight: 600;
+        margin: 1.75rem 0 .5rem;
+        color: var(--s)
+    }
+
+    .body p {
+        margin-bottom: 1.4rem;
+        color: #222
+    }
+
+    .body ul,
+    .body ol {
+        padding-left: 1.4rem;
+        margin-bottom: 1.4rem
+    }
+
+    .body li {
+        margin-bottom: .35rem
+    }
+
+    .body blockquote {
+        margin: 1.75rem 0;
+        padding-left: 1.25rem;
+        border-left: 2px solid var(--r);
+        color: var(--s);
+        font-style: italic
+    }
+
+    .body blockquote p {
+        margin: 0
+    }
+
+    .body code {
+        font-family: ui-monospace, "Cascadia Code", Consolas, monospace;
+        font-size: .875em;
+        background: var(--b);
+        padding: .1em .35em;
+        border-radius: 3px
+    }
+
+    .body pre {
+        background: #16161a;
+        color: #ffffffcc;
+        padding: 1.25rem 1.5rem;
+        border-radius: 6px;
+        overflow-x: auto;
+        margin: 0 0 1.75rem;
+        font-size: .875rem;
+        line-height: 1.6
+    }
+
+    .body pre code {
+        background: 0;
+        padding: 0;
+        color: inherit;
+        font-size: 1em
+    }
+
+    .body hr {
+        border: 0;
+        border-top: 1px solid var(--r);
+        margin: 2.5rem 0
+    }
+
+    .body em {
+        color: var(--s)
+    }
+
+    .body strong {
+        font-weight: 600;
+        color: var(--t)
+    }
+
+    .more {
+        padding-top: 2.5rem;
+        border-top: 1px solid var(--r)
+    }
+
+    .more-label {
+        font-size: .7rem;
+        letter-spacing: .1em;
+        text-transform: uppercase;
+        color: var(--m);
+        margin-bottom: 1.25rem
+    }
+
+    .more ul {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: .6rem
+    }
+
+    .more a {
+        font-size: .95rem;
+        font-weight: 500;
+        color: var(--t)
+    }
+
+    .more a:hover {
+        color: var(--p)
+    }
+
+    .err {
+        color: #c00
+    }
+
+    footer {
+        padding: 2.5rem 0;
+        border-top: 1px solid var(--r);
+        margin-top: 4rem;
+        font-size: .8rem;
+        color: var(--m);
+        text-align: center
+    }
+
+    .cookie-banner {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        background: #fff;
+        padding: 1.5rem;
+        border-top: 2px solid var(--r);
+        box-shadow: 0 -4px 10px rgba(0, 0, 0, 0.05);
+        text-align: center;
+        z-index: 1000;
+        display: none;
+        color: var(--t, #333)
+    }
+
+    .cookie-banner p {
+        margin-bottom: 1rem;
+        color: var(--t);
+        font-size: .9rem
+    }
+
+    .cookie-banner button {
+        background: var(--p, #06c);
+        color: #fff;
+        border: none;
+        padding: .5rem 1.5rem;
+        border-radius: 4px;
+        cursor: pointer;
+        font-size: .9rem;
+        margin: 0 .5rem
+    }
+
+    .cookie-banner button:hover {
+        background: #0056b3
+    }
+
+    .cookie-banner a {
+        color: var(--p);
+        text-decoration: underline
+    }
+</style>
+<div class=prog id=prog></div>
+<div class=w>
+    <header><a href=index.html class=logo>keepITminimal.</a><a href=admin.html class=al>Admin</a></header><a
+        href=index.html class=bl>&#8592; All posts</a>
+    <article>
+        <h1 id=ph class=title></h1>
+        <div id=pm class=meta></div>
+        <div id=pc class=body></div>
+    </article>
+    <div id=rp class=more>
+        <p class=more-label>You might also like</p>
+        <ul id=rl></ul>
+    </div>
+    <footer>&copy; 2024 keepITminimal.</footer>
+</div>
+<div id="cookie-banner" class="cookie-banner">
+    <p>We use local storage for essential features like offline capability and saving your preferences. This site may also serve ads via third-party advertising networks (e.g., Google AdSense or similar), which may use cookies.<br>Read our <a href="privacy.html">Privacy Policy</a> to learn more about our simple data usage and advertising partners.</p><button onclick="acceptCookies()">Accept</button>
+</div>
+<script>
+    if (!localStorage.getItem('cookieConsent')) {
+        document.getElementById('cookie-banner').style.display = 'block';
+    }
+    window.acceptCookies = function () {
+        localStorage.setItem('cookieConsent', 'true');
+        document.getElementById('cookie-banner').style.display = 'none';
+    };
+</script>
+<script>function md(s) { return s.replace(/```([\w]*)\n?([\s\S]*?)```/g, function (_, l, c) { return '<pre><code>' + (c.replace(/</g, '&lt;').replace(/>/g, '&gt;').trimEnd()) + '</code></pre>' }).replace(/^### (.+)$/gm, '<h3>$1</h3>').replace(/^## (.+)$/gm, '<h2>$1</h2>').replace(/^# (.+)$/gm, '<h1>$1</h1>').replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/\*(.+?)\*/g, '<em>$1</em>').replace(/`([^`]+)`/g, '<code>$1</code>').replace(/^> (.+)$/gm, '<blockquote><p>$1</p></blockquote>').replace(/^- (.+)$/gm, '<li>$1</li>').replace(/^(\d+)\. (.+)$/gm, '<li>$2</li>').replace(/(<li>[\s\S]*?<\/li>\n?)+/g, '<ul>$&</ul>').replace(/^(?!<[hbupol]|$)(.+)$/gm, '<p>$1</p>').replace(/---/g, '<hr>') } function esc(s) { return s.replace(/[<>&"']/g, function (c) { return { '<': '&lt;', '>': '&gt;', '&': '&amp;', '"': '&quot;', "'": '&#39;' }[c] }) } var D = document.documentElement; window.addEventListener('scroll', function () { D.scrollTop && (document.getElementById('prog').style.width = D.scrollTop / (D.scrollHeight - D.clientHeight) * 100 + '%') }); var id = new URLSearchParams(location.search).get('id'); fetch('posts.json').then(function (r) { return r.json() }).then(function (d) { var P = d.p, post = P.find(function (p) { return p.i === id }); if (!post) { document.getElementById('pc').innerHTML = '<p class=err>Post not found</p>'; return } document.title = post.t + ' â€” keepITminimal.'; document.getElementById('ph').textContent = post.t; document.getElementById('pm').textContent = post.d; document.getElementById('pc').innerHTML = md(post.c.replace(/^# .+\n+/, '')); var oth = P.filter(function (p) { return p.i !== id }); if (oth.length < 3) { document.getElementById('rp').style.display = 'none' } else { document.getElementById('rl').innerHTML = oth.sort(function () { return Math.random() - .5 }).slice(0, 3).map(function (p) { return '<li><a href="post.html?id=' + p.i + '">' + esc(p.t) + '</a></li>' }).join('') } });</script>

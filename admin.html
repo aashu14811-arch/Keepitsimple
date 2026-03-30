@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang=en>
+<meta charset=UTF-8>
+<meta name=viewport content="width=device-width,initial-scale=1">
+<meta name=robots content="noindex,nofollow">
+<title>Admin - keepITsimple</title>
+<style>
+    * {
+        box-sizing: border-box
+    }
+
+    :root {
+        --c: #ddd;
+        --t: #333;
+        --ts: #666;
+        --p: #06c;
+        --e: #c00
+    }
+
+    body {
+        margin: 0;
+        font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+        background: #fafafa;
+        color: var(--t)
+    }
+
+    a {
+        color: var(--p);
+        text-decoration: none
+    }
+
+    .w {
+        max-width: 700px;
+        margin: 0 auto;
+        padding: 1rem
+    }
+
+    @media(min-width:640px) {
+        .w {
+            padding: 2rem
+        }
+    }
+
+    header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 1rem 0;
+        border-bottom: 2px solid var(--c);
+        margin-bottom: 2rem
+    }
+
+    .logo {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: #444;
+        letter-spacing: -.03em
+    }
+
+    h1,
+    h2 {
+        margin: 0 0 1rem;
+        font-weight: 600
+    }
+
+    .lf {
+        max-width: 360px;
+        margin: 4rem auto;
+        padding: 2rem;
+        background: #fff;
+        border: 1px solid var(--c);
+        border-radius: 8px
+    }
+
+    .ls {
+        text-align: center;
+        color: var(--ts);
+        margin-bottom: 1.5rem;
+        font-size: .9rem
+    }
+
+    .fg {
+        margin-bottom: 1rem
+    }
+
+    .fg label {
+        display: block;
+        margin-bottom: .4rem;
+        font-weight: 600;
+        font-size: .9rem
+    }
+
+    .fg input,
+    .fg textarea {
+        width: 100%;
+        padding: .6rem;
+        font-size: 1rem;
+        font-family: inherit;
+        border: 1px solid var(--c);
+        border-radius: 4px
+    }
+
+    .fg textarea {
+        min-height: 250px;
+        resize: vertical
+    }
+
+    .err {
+        color: var(--e);
+        font-size: .85rem
+    }
+
+    .ah {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 1.5rem;
+        padding-bottom: 1rem;
+        border-bottom: 1px solid var(--c)
+    }
+
+    .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: .5rem 1rem;
+        font-size: .95rem;
+        font-family: inherit;
+        border: 1px solid var(--c);
+        border-radius: 4px;
+        background: #fff;
+        cursor: pointer;
+        color: var(--t)
+    }
+
+    .btn:hover {
+        background: #fafafa;
+        border-color: var(--p);
+        color: var(--p)
+    }
+
+    .bp {
+        background: var(--p);
+        color: #fff;
+        border-color: var(--p)
+    }
+
+    .bp:hover {
+        background: #004999
+    }
+
+    .bf {
+        width: 100%
+    }
+
+    .es {
+        background: #fff;
+        padding: 1.25rem;
+        border: 1px solid var(--c);
+        border-radius: 8px;
+        margin-bottom: 1.5rem
+    }
+
+    .eh {
+        color: var(--ts);
+        font-size: .9rem;
+        margin-bottom: 1rem
+    }
+
+    .jp {
+        background: #fff;
+        padding: 1.25rem;
+        border: 1px solid var(--c);
+        border-radius: 8px;
+        margin-bottom: 1.5rem;
+        display: none
+    }
+
+    .jh {
+        color: var(--ts);
+        font-size: .85rem;
+        margin-bottom: .75rem
+    }
+
+    #jo {
+        width: 100%;
+        min-height: 150px;
+        padding: .75rem;
+        font-family: monospace;
+        font-size: .8rem;
+        background: #222;
+        color: #ddd;
+        border-radius: 4px;
+        border: none;
+        resize: vertical
+    }
+
+    .ja {
+        display: flex;
+        gap: .5rem;
+        margin-top: .75rem
+    }
+
+    .ap {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: .75rem 1rem;
+        border: 1px solid var(--c);
+        border-radius: 4px;
+        margin-bottom: .4rem;
+        background: #fff
+    }
+
+    .ap small {
+        color: var(--ts)
+    }
+
+    .cookie-banner {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        background: #fff;
+        padding: 1.5rem;
+        border-top: 2px solid var(--r, #ddd);
+        box-shadow: 0 -4px 10px rgba(0, 0, 0, 0.05);
+        text-align: center;
+        z-index: 1000;
+        display: none;
+        color: var(--t, #333)
+    }
+
+    .cookie-banner p {
+        margin-bottom: 1rem;
+        font-size: .9rem
+    }
+
+    .cookie-banner button {
+        background: var(--p, #06c);
+        color: #fff;
+        border: none;
+        padding: .5rem 1.5rem;
+        border-radius: 4px;
+        cursor: pointer;
+        font-size: .9rem;
+        margin: 0 .5rem
+    }
+
+    .cookie-banner button:hover {
+        background: #0056b3
+    }
+
+    .cookie-banner a {
+        color: var(--p, #06c);
+        text-decoration: underline
+    }
+</style>
+<div class=w>
+    <div id=lf class=lf>
+        <h1 style=text-align:center>Admin Login</h1>
+        <p class=ls>Enter password to access</p>
+        <form>
+            <div class=fg><label for=pw>Password</label><input type=password id=pw required></div><button type=submit
+                class="btn bp bf">Login</button>
+            <p id=le class=err></p>
+        </form>
+    </div>
+    <div id=ap style=display:none>
+        <div class=ah>
+            <h1>Admin Panel</h1><button class=btn id=lo>Logout</button>
+        </div>
+        <div class=es>
+            <h2>Create Post</h2>
+            <p class=eh>Write in Markdown, click Get JSON.</p>
+            <div class=fg><label for=pt>Title</label><input type=text id=pt placeholder="Title..."></div>
+            <div class=fg><label for=pc>Content</label><textarea id=pc placeholder="Markdown content..."></textarea>
+            </div>
+            <p id=pe class=err></p><button type=button class="btn bp" id=gj>Get JSON</button>
+        </div>
+        <div id=jp class=jp>
+            <h3>Post JSON</h3>
+            <p class=jh>Copy and add to posts.json "p" array.</p><textarea id=jo readonly></textarea>
+            <div class=ja><button class="btn bp" id=cb>Copy</button><button class=btn id=hj>Hide</button></div>
+        </div>
+        <h2>Posts</h2>
+        <ul id=pl></ul>
+    </div>
+</div>
+<script>function e(s) { return s.replace(/[<>&"']/g, function (c) { return { '<': '&lt;', '>': '&gt;', '&': '&amp;', '"': '&quot;', "'": '&#39;' }[c] }) } function auth() { return sessionStorage.getItem('a') === '1' } function sa(v) { sessionStorage.setItem('a', v ? '1' : '0') } function lo() { sessionStorage.removeItem('a'); location.href = 'admin.html' } function ia(P) { var l = document.getElementById('lf'), a = document.getElementById('ap'); if (!auth()) { l.style.display = 'block'; a.style.display = 'none'; return } l.style.display = 'none'; a.style.display = 'block'; var pl = document.getElementById('pl'); pl.innerHTML = P.sort(function (a, b) { return b.d < a.d ? -1 : 1 }).map(function (p) { return '<li class=ap><span>' + e(p.t) + ' <small>(' + p.d + ')</small></span></li>' }).join('') } async function hl(ev) { ev.preventDefault(); var pw = document.getElementById('pw').value, enc = new TextEncoder(), d = await crypto.subtle.digest('SHA-256', enc.encode(pw)), h = Array.from(new Uint8Array(d)).map(function (b) { return b.toString(16).padStart(2, '0') }).join(''), stored = localStorage.getItem('h'); if (!stored) { localStorage.setItem('h', h); sa(true); ia(W); return } h === stored ? (sa(true), ia(W)) : document.getElementById('le').textContent = 'Invalid password' } function gj() { var title = document.getElementById('pt').value.trim(), content = document.getElementById('pc').value; if (!title) { document.getElementById('pe').textContent = 'Title required'; return } var post = { i: Date.now().toString(), t: title, c: content, d: new Date().toISOString().slice(0, 10) }; document.getElementById('jo').value = JSON.stringify(post); document.getElementById('jp').style.display = 'block'; document.getElementById('pe').textContent = '' } function cp() { var t = document.getElementById('jo'); t.select(); document.execCommand('copy'); document.getElementById('cb').textContent = 'Copied!'; setTimeout(function () { document.getElementById('cb').textContent = 'Copy' }, 2000) } document.getElementById('lf').querySelector('form').onsubmit = hl; document.getElementById('lo').onclick = lo; document.getElementById('gj').onclick = gj; document.getElementById('cb').onclick = cp; document.getElementById('hj').onclick = function () { document.getElementById('jp').style.display = 'none' }; var W = []; fetch('posts.json').then(function (r) { return r.json() }).then(function (d) { W = d.p; ia(W) });</script>
+<div id="cookie-banner" class="cookie-banner">
+    <p>We use local storage for essential features like offline capability and saving your preferences. This site may also serve ads via third-party advertising networks (e.g., Google AdSense or similar), which may use cookies.<br>Read our <a href="privacy.html">Privacy Policy</a> to learn more about our simple data usage and advertising partners.</p><button onclick="acceptCookies()">Accept</button>
+</div>
+<script>document.addEventListener("DOMContentLoaded", function () { if (!localStorage.getItem('cookieConsent')) { document.getElementById('cookie-banner').style.display = 'block'; } window.acceptCookies = function () { localStorage.setItem('cookieConsent', 'true'); document.getElementById('cookie-banner').style.display = 'none'; } });</script>

@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang=en>
+<meta charset=UTF-8>
+<meta name=viewport content="width=device-width,initial-scale=1">
+<meta name=description content="keepITsimple - A minimal blog">
+<meta name=robots content=index,follow>
+<title>keepITsimple</title>
+<style>
+    * {
+        box-sizing: border-box
+    }
+
+    :root {
+        --c: #ddd;
+        --t: #333;
+        --ts: #666;
+        --p: #06c
+    }
+
+    a {
+        color: var(--p);
+        text-decoration: none
+    }
+
+    .w {
+        max-width: 700px;
+        margin: 0 auto;
+        padding: 1rem
+    }
+
+    @media(min-width:640px) {
+        .w {
+            padding: 2rem
+        }
+    }
+
+    header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 1rem 0;
+        border-bottom: 2px solid var(--c);
+        margin-bottom: 2rem;
+        position: relative
+    }
+
+    .logo {
+        font-family: "Times New Roman", Times, serif;
+        font-size: 1.8rem;
+        font-weight: 700;
+        color: #444;
+        letter-spacing: -.03em
+    }
+
+    .al {
+        position: absolute;
+        top: 1rem;
+        right: 0;
+        opacity: 0;
+        width: 50px;
+        height: 30px
+    }
+
+    ul {
+        list-style: none;
+        padding: 0;
+        margin: 0
+    }
+
+    li {
+        padding: 1.5rem 0;
+        border-bottom: 1px solid var(--c)
+    }
+
+    .pt {
+        font-size: 1.25rem;
+        margin: 0 0 .5rem
+    }
+
+    .pt a {
+        color: var(--t)
+    }
+
+    .pt a:hover {
+        color: var(--p)
+    }
+
+    .pm {
+        font-size: .85rem;
+        color: var(--ts);
+        margin-bottom: .5rem
+    }
+
+    .pe {
+        color: var(--ts);
+        margin: 0
+    }
+
+    .lm {
+        text-align: center;
+        margin: 2rem 0
+    }
+
+    #lb {
+        background: 0;
+        border: 0;
+        color: var(--ts);
+        cursor: pointer;
+        font-size: .9rem;
+        padding: .5rem
+    }
+
+    #lb:hover {
+        color: var(--t);
+        text-decoration: underline
+    }
+
+    footer {
+        text-align: center;
+        padding: 2rem 0;
+        border-top: 1px solid var(--c);
+        margin-top: 2rem;
+        color: var(--ts);
+        font-size: .85rem
+    }
+
+    .cookie-banner {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        background: #fff;
+        padding: 1.5rem;
+        border-top: 2px solid var(--r, #ddd);
+        box-shadow: 0 -4px 10px rgba(0, 0, 0, 0.05);
+        text-align: center;
+        z-index: 1000;
+        display: none;
+        color: var(--t, #333)
+    }
+
+    .cookie-banner p {
+        margin-bottom: 1rem;
+        font-size: .9rem
+    }
+
+    .cookie-banner button {
+        background: var(--p, #06c);
+        color: #fff;
+        border: none;
+        padding: .5rem 1.5rem;
+        border-radius: 4px;
+        cursor: pointer;
+        font-size: .9rem;
+        margin: 0 .5rem
+    }
+
+    .cookie-banner button:hover {
+        background: #0056b3
+    }
+
+    .cookie-banner a {
+        color: var(--p, #06c);
+        text-decoration: underline
+    }
+</style>
+<div class=w>
+    <header><a href=index.html class=logo>keepITsimple</a><a href=admin.html class=al>Admin</a></header>
+    <main id=m>
+        <ul id=pl></ul>
+    </main>
+    <div class=lm><button id=lb style=display:none>load more</button></div>
+    <footer>&copy; 2024 keepITsimple | <a href="about.html" style="color:var(--ts,var(--m))" ;>About</a> | <a
+            href="contact.html" style="color:var(--ts,var(--m))" ;>Contact</a> | <a href="privacy.html"
+            style="color:var(--ts,var(--m))" ;>Privacy Policy</a></footer>
+</div>
+<script>var N = 8, L = 5, P = [], loaded = 0; function e(s) { return s.replace(/[<>&"']/g, function (c) { return { '<': '&lt;', '>': '&gt;', '&': '&amp;', '"': '&quot;', "'": '&#39;' }[c] }) } function st(s) { return s.replace(/[#*_`~\-\[\]()]/g, '').replace(/\n+/g, ' ').trim() } function tr(s, n) { return s.length > n ? s.slice(0, n) + '...' : s } function rp() { var l = document.getElementById('pl'); l.innerHTML = ''; P.slice(0, N).forEach(function (p) { l.innerHTML += '<li><h2 class=pt><a href="post.html?id=' + p.i + '">' + e(p.t) + '</a></h2><div class=pm>' + p.d + '</div><p class=pe>' + e(tr(st(p.c), 150)) + '</p></li>' }); loaded = N; var b = document.getElementById('lb'); P.length > loaded ? (b.style.display = 'inline', b.textContent = 'load more (' + (P.length - loaded) + ')') : b.style.display = 'none' } function lm() { var l = document.getElementById('pl'), end = Math.min(loaded + L, P.length); P.slice(loaded, end).forEach(function (p) { l.innerHTML += '<li><h2 class=pt><a href="post.html?id=' + p.i + '">' + e(p.t) + '</a></h2><div class=pm>' + p.d + '</div><p class=pe>' + e(tr(st(p.c), 150)) + '</p></li>' }); loaded = end; var b = document.getElementById('lb'); P.length > loaded ? b.textContent = 'load more (' + (P.length - loaded) + ')' : b.style.display = 'none' } fetch('posts.json').then(function (r) { return r.json() }).then(function (d) { P = d.p.sort(function (a, b) { return b.d < a.d ? -1 : 1 }); rp(); document.getElementById('lb').onclick = lm });</script>
+<div id="cookie-banner" class="cookie-banner">
+    <p>We use local storage for essential features like offline capability and saving your preferences. This site may also serve ads via third-party advertising networks, which may use cookies.<br>Read our <a href="privacy.html">Privacy Policy</a> to learn more about our simple data usage and advertising partners.</p><button onclick="acceptCookies()">Accept</button>
+</div>
+<script>document.addEventListener("DOMContentLoaded", function () { if (!localStorage.getItem('cookieConsent')) { document.getElementById('cookie-banner').style.display = 'block'; } window.acceptCookies = function () { localStorage.setItem('cookieConsent', 'true'); document.getElementById('cookie-banner').style.display = 'none'; } });</script>
